@@ -109,3 +109,24 @@ SkipList* skiplist_insert(SkipList* d, int value) {
 		d->size++;
 		return d;
 }
+
+
+bool skiplist_search(const SkipList* d, int value, unsigned int *nb_operations){
+	*nb_operations = 0;
+	Node *current=d->sentinel;
+
+	for(int i = d->nb_levels-1; i >= 0 ; i--){
+		while(current->links[i].next != d->sentinel &&
+			 current->links[i].next->value < value){
+				current=current->links[i].next;
+				(*nb_operations)++;
+		}
+		if(current->links[i].next != d->sentinel &&
+		current->links[i].next->value == value){
+         (*nb_operations)++;
+		 return true;
+		}
+
+	}
+	return false;
+}

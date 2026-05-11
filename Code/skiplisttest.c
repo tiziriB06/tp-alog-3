@@ -121,7 +121,8 @@ void test_construction(int num){
  Programming and test of skiplist search operator.
  */
 void test_search(int num){
-	(void) num;
+	SkipList *d = buildlist(num);
+	
 }
 
 /** Exercice 3.
